@@ -99,9 +99,8 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:
 .foot a{display:inline-block;padding:8px 0;color:var(--soft)}
 .foot a:hover{color:var(--ink)}
 
-/* Chorduroy: cream paper, lowercase, the colours of the chord grid */
+/* Chorduroy: cream paper, the colours of the chord grid */
 .chorduroy{--bg:#f5f1ea;--ink:#2b2420;--soft:#6d625a;--line:#ded5c9;--link:#2b2420;--btn:#2b2420;--btn-ink:#f5f1ea;--strip:#f5f1ea;--dot:#c9a566;--track:-.04em}
-.chorduroy h1,.chorduroy h2{text-transform:lowercase}
 .chorduroy .plans li:nth-child(6n+2)::before{background:#8c4f33}
 .chorduroy .plans li:nth-child(6n+3)::before{background:#e0a9b6}
 .chorduroy .plans li:nth-child(6n+4)::before{background:#a3b088}
@@ -135,7 +134,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:
 .p-weights{--p-bg:#dccba6;--p-ink:#13110e;--p-soft:#544a35;--lift:-18.5%}
 .p-first-hour{--p-bg:#2a1c14;--p-ink:#f6ebd9;--p-soft:#c0a891;--lift:-17.8%}
 .p-envision .peek{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
-.p-chorduroy h2{text-transform:lowercase;letter-spacing:-.04em}
+.p-chorduroy h2{letter-spacing:-.04em}
 .p-envision h2{font-family:Superclarendon,"Bookman Old Style",Rockwell,"Roboto Slab",Georgia,serif;font-weight:700;letter-spacing:-.01em}
 .p-weights h2{font-family:"Avenir Next","Avenir Next LT Pro",Montserrat,"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
 .p-first-hour h2{font-family:ui-serif,"New York",Charter,"Iowan Old Style",Georgia,serif}
