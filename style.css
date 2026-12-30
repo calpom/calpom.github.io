@@ -1,0 +1,144 @@
+/* One layout, four palettes. Each app sets its own colours and type below. */
+:root{
+  color-scheme:light dark;
+  --bg:#fbfaf8; --ink:#1c1a18; --soft:#66605a; --line:#e2ddd6; --link:#1c1a18;
+  --btn:#1c1a18; --btn-ink:#fbfaf8;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --display:var(--body); --weight:600; --track:-.025em;
+  --gutter:clamp(20px,4.5vw,64px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141312;--ink:#f3efe9;--soft:#a49d95;--line:#33302d;--link:#f3efe9;--btn:#f3efe9;--btn-ink:#141312}
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--display);font-weight:var(--weight);letter-spacing:var(--track);line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+ul{list-style:none}
+img{display:block;height:auto}
+a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:6px}
+
+.button{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 16px/1.25 var(--body);text-decoration:none}
+.button:hover{opacity:.86}
+
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px var(--gutter)}
+.top a{display:inline-block;padding:6px 0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.brand{font-weight:650;letter-spacing:-.01em}
+.top nav{display:none;gap:26px;font-size:15px}
+.top nav a{color:var(--soft)}
+@media (min-width:700px){.top nav{display:flex}}
+
+/* Home */
+.intro{padding:clamp(20px,4vw,44px) var(--gutter) clamp(32px,4.5vw,52px)}
+.intro h1{font-size:clamp(34px,5vw,60px)}
+.intro .brand{margin-bottom:clamp(20px,3vw,36px)}
+.intro .sub{margin-top:12px;color:var(--soft);font-size:clamp(18px,1.6vw,21px)}
+.wall{display:grid}
+.panel{--ink:var(--p-ink);--link:var(--p-ink);--soft:var(--p-soft);--btn:var(--p-ink);--btn-ink:var(--p-bg);
+  background:var(--p-bg);color:var(--p-ink);display:flex;flex-direction:column;overflow:hidden}
+.panel .words{padding:36px var(--gutter) 6px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.panel h2{font-size:33px}
+.panel h2 a{text-decoration:none}
+.panel h2 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.panel p{margin:12px 0 22px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto}
+.go a:not(.button){padding:8px 0;font-size:16px}
+/* Shows the phone and leaves out the caption baked into the store picture. */
+.peek{position:relative;overflow:hidden;width:100%;max-width:400px;margin:0 auto;aspect-ratio:897/1050}
+.peek img{position:absolute;left:0;width:100%;top:0;transform:translateY(var(--lift))}
+@media (min-width:700px){.wall{grid-template-columns:1fr 1fr}.panel .words{padding-left:32px;padding-right:32px}}
+@media (min-width:1080px){
+  .wall{grid-template-columns:repeat(4,1fr)}
+  .panel .words{padding:36px 28px 10px}
+  .panel h2{font-size:clamp(27px,2.4vw,36px)}
+  .peek{aspect-ratio:897/1260}
+}
+
+/* App pages */
+.hero{display:grid;margin:0 auto;gap:22px;padding:clamp(12px,3vw,36px) var(--gutter) clamp(34px,4.5vw,56px)}
+.name img{width:76px;height:76px;border-radius:22.5%;margin-bottom:20px;box-shadow:0 0 0 1px var(--line)}
+.name h1{font-size:clamp(46px,8vw,104px);line-height:1}
+.name .was{margin-top:12px;color:var(--soft)}
+.pitch p:first-child{font-size:clamp(19px,1.75vw,23px);line-height:1.45;max-width:34em}
+.pitch .button{margin-top:24px}
+.pitch .needs{margin-top:12px;color:var(--soft);font-size:15px}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end}}
+
+/* The store pictures share one background, so they sit edge to edge as one strip. */
+.strip{background:var(--strip)}
+.strip ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1520px;margin:0 auto}
+.strip li{flex:0 0 min(78vw,340px);scroll-snap-align:start}
+.strip img{width:100%}
+@media (min-width:1080px){.strip li{flex:1 1 25%}}
+
+.section{padding:clamp(48px,6.5vw,88px) var(--gutter) 0;margin:0 auto}
+.section>h2,.plans h2{font-size:clamp(27px,2.8vw,38px);margin-bottom:22px}
+.inner,.hero{max-width:1520px}
+.can{display:grid;gap:0 56px}
+.can li{padding:15px 0;border-top:1px solid var(--line);font-size:18px}
+@media (min-width:900px){.can{grid-template-columns:1fr 1fr}}
+.plans{display:grid;gap:48px 56px}
+@media (min-width:900px){.plans{grid-template-columns:1fr 1fr}}
+.plans h2{margin-bottom:6px}
+.price{color:var(--soft);margin-bottom:18px}
+.plans li{position:relative;padding:6px 0 6px 28px}
+.plans li::before{content:"";position:absolute;left:2px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.asks{display:grid;gap:30px 56px}
+.asks h3{font:600 18px/1.35 var(--body);margin-bottom:6px}
+.asks p{color:var(--soft);max-width:36em}
+@media (min-width:900px){.asks{grid-template-columns:1fr 1fr;gap:38px 56px}}
+
+.foot{margin-top:clamp(56px,7vw,96px);padding:26px var(--gutter) 44px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:14px 48px;justify-content:space-between;font-size:15px}
+.home .foot{margin-top:0;border-top:0}
+.foot ul{display:flex;flex-wrap:wrap;gap:4px 24px}
+.foot a{display:inline-block;padding:8px 0;color:var(--soft)}
+.foot a:hover{color:var(--ink)}
+
+/* Chorduroy: cream paper, lowercase, the colours of the chord grid */
+.chorduroy{--bg:#f5f1ea;--ink:#2b2420;--soft:#6d625a;--line:#ded5c9;--link:#2b2420;--btn:#2b2420;--btn-ink:#f5f1ea;--strip:#f5f1ea;--dot:#c9a566;--track:-.04em}
+.chorduroy h1,.chorduroy h2{text-transform:lowercase}
+.chorduroy .plans li:nth-child(6n+2)::before{background:#8c4f33}
+.chorduroy .plans li:nth-child(6n+3)::before{background:#e0a9b6}
+.chorduroy .plans li:nth-child(6n+4)::before{background:#a3b088}
+.chorduroy .plans li:nth-child(6n+5)::before{background:#7c929c}
+.chorduroy .plans li:nth-child(6n+6)::before{background:#c67a70}
+
+/* Envision: black and ivory, wide slab letters, a small star */
+.envision{--bg:#f7f3ea;--ink:#0d0c0b;--soft:#635d53;--line:#dcd5c6;--link:#0d0c0b;--btn:#0d0c0b;--btn-ink:#f7f3ea;--strip:#000;--dot:currentColor;
+  --display:Superclarendon,"Bookman Old Style",Rockwell,"Roboto Slab",Georgia,serif;--weight:700;--track:-.01em}
+.envision .plans li::before{border-radius:0;width:14px;height:14px;left:0;top:12px;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+
+/* Weights: sand and iron, heavy letters, a plate */
+.weights{--bg:#dccba6;--ink:#13110e;--soft:#544a35;--line:#c0ad84;--link:#13110e;--btn:#13110e;--btn-ink:#f0e4c9;--strip:#13110e;--dot:#c4532c;
+  --display:"Avenir Next","Avenir Next LT Pro",Montserrat,"Segoe UI",system-ui,sans-serif;--weight:800;--track:-.03em}
+.weights .plans li::before{background:none;border:3px solid var(--dot);width:12px;height:12px;top:13px;left:0}
+
+/* First Hour: warm cream and brown, a soft serif, a yolk */
+.first-hour{--bg:#f6ebd9;--ink:#2a1c14;--soft:#705a4a;--line:#e0cfb5;--link:#2a1c14;--btn:#2a1c14;--btn-ink:#f6ebd9;--strip:#2a1c14;--dot:#e29a2b;
+  --display:ui-serif,"New York",Charter,"Iowan Old Style",Georgia,serif;--weight:600;--track:-.02em}
+
+@media (prefers-color-scheme:dark){
+  .chorduroy{--bg:#211c19;--ink:#f5f1ea;--soft:#b3a79c;--line:#40372f;--link:#f5f1ea;--btn:#f5f1ea;--btn-ink:#211c19}
+  .envision{--bg:#000;--ink:#f7f3ea;--soft:#aaa396;--line:#2d2a26;--link:#f7f3ea;--btn:#f7f3ea;--btn-ink:#000}
+  .weights{--bg:#13110e;--ink:#f2e6cc;--soft:#ab9f86;--line:#352f26;--link:#f2e6cc;--btn:#dccba6;--btn-ink:#13110e;--dot:#d9663c}
+  .first-hour{--bg:#2a1c14;--ink:#f6ebd9;--soft:#c0a891;--line:#49352a;--link:#f6ebd9;--btn:#e29a2b;--btn-ink:#2a1c14}
+}
+
+/* Home panels keep their own colour in light and dark, like the icons do */
+.p-chorduroy{--p-bg:#f5f1ea;--p-ink:#2b2420;--p-soft:#6d625a;--lift:-22%}
+.p-envision{--p-bg:#000;--p-ink:#f7f3ea;--p-soft:#aaa396;--lift:-18.5%}
+.p-weights{--p-bg:#dccba6;--p-ink:#13110e;--p-soft:#544a35;--lift:-18.5%}
+.p-first-hour{--p-bg:#2a1c14;--p-ink:#f6ebd9;--p-soft:#c0a891;--lift:-17.8%}
+.p-envision .peek{-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)}
+.p-chorduroy h2{text-transform:lowercase;letter-spacing:-.04em}
+.p-envision h2{font-family:Superclarendon,"Bookman Old Style",Rockwell,"Roboto Slab",Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.p-weights h2{font-family:"Avenir Next","Avenir Next LT Pro",Montserrat,"Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+.p-first-hour h2{font-family:ui-serif,"New York",Charter,"Iowan Old Style",Georgia,serif}
+
+/* Keep header and footer lined up with the content on very wide screens */
+@media (min-width:1521px){.top,body:not(.home) .foot{padding-left:calc((100vw - 1520px)/2 + var(--gutter));padding-right:calc((100vw - 1520px)/2 + var(--gutter))}}
