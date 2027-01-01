@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["YD9493M265.CP.composer"],
+        "components": [
+          { "/": "/chorduroy/friend/", "?": { "c": "??????" }, "comment": "Only a friend's invite link with a 6-character code opens Chorduroy. Every other page stays in the browser." }
+        ]
+      }
+    ]
+  }
+}
