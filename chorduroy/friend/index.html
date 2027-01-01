@@ -87,9 +87,9 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
   let back;
   $("copy").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(code); } catch {
-      // No clipboard here (some apps' own browsers): select it, so that one more tap copies it.
+      // Not allowed here (some apps' own browsers): the older way, and if that fails too it is at least selected.
       getSelection().selectAllChildren($("letters"));
-      return;
+      if (!document.execCommand("copy")) return;
     }
     const show = (copied) => { $("copied").hidden = !copied; $("sheets").style.display = copied ? "none" : ""; $("said").textContent = copied ? "Copied" : ""; };
     show(true);
